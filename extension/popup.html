@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>TableSnap</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="hdr">
+    <div class="brand">
+      <span class="badge-icon">⊞</span>
+      <div>
+        <div class="title">TableSnap</div>
+        <div class="sub" id="status-sub">Scanning active tab...</div>
+      </div>
+    </div>
+    <span class="plan-pill" id="plan-pill">FREE</span>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="tables">Tables</button>
+    <button class="tab" data-tab="pro">Pro License</button>
+  </nav>
+
+  <main id="tab-tables" class="panel active">
+    <div id="empty-state" class="empty hidden">
+      No HTML or ARIA tables detected on this page.<br />
+      <small>Open any page with tables (Wikipedia, dashboards, pricing, docs, finance) and click TableSnap.</small>
+    </div>
+
+    <div id="table-ui" class="hidden">
+      <div class="row-between">
+        <label class="lbl" for="table-select">Detected Tables</label>
+        <button id="rescan-btn" class="link-btn" type="button">↻ Rescan</button>
+      </div>
+      <select id="table-select" class="select"></select>
+
+      <div class="toggles">
+        <label class="chk"><input type="checkbox" id="opt-numbers" /> Clean currency/numbers</label>
+        <label class="chk"><input type="checkbox" id="opt-empty" checked /> Drop empty rows</label>
+      </div>
+
+      <div class="lbl" style="margin-top:8px;">Columns (<span id="col-count">0</span> selected)</div>
+      <div id="col-pills" class="col-pills"></div>
+
+      <div class="row-between" style="margin-top:8px;">
+        <span class="lbl">Preview</span>
+        <span class="meta" id="dim-meta"></span>
+      </div>
+      <div class="preview-wrap">
+        <table id="preview-table"></table>
+      </div>
+      <div id="trunc-note" class="trunc-note hidden">
+        Free tier exports first 50 rows. <a href="#" id="goto-pro">Unlock Unlimited + Excel .xlsx ($19 lifetime)</a>
+      </div>
+
+      <div class="actions">
+        <button id="btn-tsv" class="btn primary" type="button">Copy for Sheets / Excel</button>
+        <button id="btn-csv" class="btn" type="button">Download CSV</button>
+        <button id="btn-md" class="btn" type="button">Copy Markdown</button>
+        <button id="btn-xlsx" class="btn pro-btn" type="button">Excel .xlsx <span class="pro-tag">PRO</span></button>
+        <button id="btn-json" class="btn pro-btn" type="button">Download JSON <span class="pro-tag">PRO</span></button>
+        <button id="btn-all-xlsx" class="btn pro-btn full" type="button">Export ALL Tables as Multi-Sheet .xlsx <span class="pro-tag">PRO</span></button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+  </main>
+
+  <main id="tab-pro" class="panel">
+    <div class="pro-card">
+      <h3>TableSnap Pro Lifetime — $19</h3>
+      <ul>
+        <li>Unlimited rows (no 50-row Free cap)</li>
+        <li>Real native Excel <code>.xlsx</code> files (bold headers + typed numbers)</li>
+        <li>Multi-table batch export into one multi-sheet <code>.xlsx</code> workbook</li>
+        <li>Structured JSON array export</li>
+        <li>100% local-first — zero data leaves your browser</li>
+      </ul>
+      <a id="buy-link" class="btn primary full" target="_blank" rel="noopener">Get Pro Lifetime Key ($19)</a>
+    </div>
+
+    <div class="license-box">
+      <label class="lbl" for="license-input">Activate License Key</label>
+      <input id="license-input" class="input" type="text" placeholder="Paste your Pro license key..." />
+      <div class="row-between" style="margin-top:8px;gap:8px;">
+        <button id="activate-btn" class="btn primary" style="flex:1;" type="button">Activate Key</button>
+        <button id="deactivate-btn" class="btn hidden" type="button">Remove</button>
+      </div>
+      <div id="license-msg" class="meta" style="margin-top:6px;"></div>
+    </div>
+  </main>
+
+  <script src="lib/core.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -4,9 +4,9 @@
  */
 (function (global) {
   const FREE_ROW_LIMIT = 50;
+  const DODO_PRODUCT_ID = "pdt_0Nu737mUtmIF74c7b7iAu";
   const DODO_API_BASE = "https://live.dodopayments.com";
-  // Placeholder product ID until added on Dodo dashboard (site links directly to checkout once live)
-  const PRO_CHECKOUT_URL = "https://swarajt2.github.io/tablesnap/#pricing";
+  const PRO_CHECKOUT_URL = `https://checkout.dodopayments.com/buy/${DODO_PRODUCT_ID}?quantity=1`;
 
   // Dedicated ECDSA P-256 public key for TableSnap offline fallback licenses (generated locally)
   const LICENSE_PUB_JWK = {

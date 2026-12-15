@@ -1,0 +1,8 @@
+# TableSnap
+
+> 100% local-first Manifest V3 browser extension for Chrome, Edge, Brave, and Firefox that detects HTML and ARIA tables on any webpage, expands colspan/rowspan, cleans currency and percentages, and exports native multi-sheet Excel (.xlsx), CSV, Google Sheets TSV, Markdown, or JSON.
+
+- Homepage & Free Online HTML Table Converter: https://swarajt2.github.io/tablesnap/
+- GitHub Repository & Releases: https://github.com/swarajt2/tablesnap
+- Privacy Policy: https://swarajt2.github.io/tablesnap/privacy.html
+- Pricing: Free forever (up to 50 rows CSV/TSV/Markdown) + $19 one-time Pro Lifetime (unlimited rows, native Excel .xlsx, multi-table batch export, JSON).

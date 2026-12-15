@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TableSnap — Export Any Web Table to Excel (.xlsx), CSV, Sheets &amp; Markdown</title>
+  <meta name="description" content="1-click browser extension to extract HTML and ARIA tables into native Excel (.xlsx), CSV, Google Sheets TSV, Markdown, or JSON. Handles colspan/rowspan and cleans currency locally." />
+  <link rel="canonical" href="https://swarajt2.github.io/tablesnap/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TableSnap — 1-Click Web Table to Excel, CSV, Sheets & Markdown" />
+  <meta property="og:description" content="Detect any HTML or ARIA table, expand colspan/rowspan, clean numbers, and export to native multi-sheet Excel (.xlsx), CSV, Sheets, Markdown, or JSON. 100% local-first." />
+  <meta property="og:image" content="https://swarajt2.github.io/tablesnap/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://swarajt2.github.io/tablesnap/og-image.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TableSnap",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome, Edge, Brave, Firefox",
+    "description": "Local-first browser extension to extract HTML and ARIA tables into Excel (.xlsx), CSV, Google Sheets TSV, Markdown, and JSON.",
+    "url": "https://swarajt2.github.io/tablesnap/",
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free Forever" },
+      { "@type": "Offer", "price": "19", "priceCurrency": "USD", "name": "Pro Lifetime" }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#090e18; --surface:#111929; --surface2:#182236; --border:#24334f; --text:#eef3fb; --muted:#93a4c3; --accent:#34d399; --sky:#38bdf8; --grad:linear-gradient(135deg,#059669,#0284c7); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.6; }
+    .container { max-width:1020px; margin:0 auto; padding:24px 20px; }
+    nav { display:flex; justify-content:space-between; align-items:center; padding:8px 0 30px; flex-wrap:wrap; gap:12px; }
+    .logo { font-weight:800; font-size:20px; display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; }
+    .logo-mark { background:var(--grad); padding:4px 9px; border-radius:9px; font-size:15px; }
+    nav a { color:var(--muted); text-decoration:none; margin-left:18px; font-size:14px; font-weight:500; }
+    nav a:hover { color:#fff; }
+    .hero { text-align:center; padding:18px 0 36px; }
+    .pill { display:inline-block; background:rgba(52,211,153,.12); border:1px solid rgba(52,211,153,.35); color:var(--accent); padding:5px 14px; border-radius:999px; font-size:13px; font-weight:600; margin-bottom:16px; }
+    h1 { font-size:clamp(30px,5vw,48px); line-height:1.12; margin:0 0 16px; letter-spacing:-0.025em; }
+    .sub { max-width:660px; margin:0 auto 26px; color:var(--muted); font-size:17px; }
+    .cta-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 22px; border-radius:10px; font-weight:700; text-decoration:none; font-size:15px; border:1px solid var(--border); color:#fff; background:var(--surface); cursor:pointer; }
+    .btn.primary { background:var(--grad); border-color:rgba(255,255,255,.2); box-shadow:0 8px 26px rgba(5,150,105,.35); }
+    .hero-shot { margin:34px auto 0; border-radius:16px; overflow:hidden; border:1px solid var(--border); box-shadow:0 24px 64px rgba(0,0,0,.55); }
+    .hero-shot img { width:100%; display:block; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin:44px 0; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    .card h3 { margin:0 0 8px; font-size:17px; }
+    .card p { margin:0; color:var(--muted); font-size:14px; }
+    .tool-box { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:24px; margin:48px 0; }
+    .tool-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin-top:16px; }
+    textarea { width:100%; min-height:175px; padding:12px; border-radius:10px; border:1px solid var(--border); background:#080d16; color:#dbeafe; font-family:ui-monospace,monospace; font-size:12px; resize:vertical; }
+    .pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin:24px 0 48px; }
+    .price-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:26px; display:flex; flex-direction:column; gap:14px; }
+    .price-card.featured { border-color:var(--accent); box-shadow:0 0 0 1px rgba(52,211,153,.35); }
+    .price { font-size:36px; font-weight:800; }
+    .price span { font-size:14px; font-weight:500; color:var(--muted); }
+    ul.feats { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:9px; font-size:14px; color:var(--muted); }
+    ul.feats li::before { content:"✓ "; color:var(--accent); font-weight:700; }
+    footer { border-top:1px solid var(--border); padding:24px 0; color:var(--muted); font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    footer a { color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a class="logo" href="index.html"><span class="logo-mark">⊞</span>TableSnap</a>
+      <div>
+        <a href="#converter">Free Online Converter</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/swarajt2/tablesnap">GitHub</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="pill">Chrome · Edge · Brave · Firefox · 100% Local-First</div>
+      <h1>Export Any Web Table to Excel, CSV, Sheets &amp; Markdown in 1 Click</h1>
+      <p class="sub">Stop fixing broken copy-paste columns. TableSnap detects every HTML and ARIA table on any page, expands <code>colspan</code>/<code>rowspan</code>, cleans currency &amp; percentages, and exports clean spreadsheets locally — with zero cloud servers.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/swarajt2/tablesnap/releases/latest">Download Extension (Free)</a>
+        <a class="btn" href="#converter">Try Free Online Table Converter</a>
+        <a class="btn" href="#pricing">Pro Lifetime — $19</a>
+      </div>
+      <div class="hero-shot">
+        <img src="store-screenshot-1.png" alt="TableSnap browser extension highlighting a webpage table and exporting to Excel, CSV, Google Sheets, and Markdown" />
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <h3>Auto-Detects HTML &amp; ARIA Grids</h3>
+        <p>Finds standard <code>&lt;table&gt;</code> elements and modern React/dashboard <code>[role="grid"]</code> tables instantly, highlighting the selected table on the page.</p>
+      </div>
+      <div class="card">
+        <h3>Smart Span &amp; Number Cleaning</h3>
+        <p>Properly expands merged <code>colspan</code> and <code>rowspan</code> cells, strips empty rows, filters columns, and normalizes <code>$1,240.50</code> / <code>45%</code> into real spreadsheet numbers.</p>
+      </div>
+      <div class="card">
+        <h3>Native Multi-Sheet Excel (.xlsx)</h3>
+        <p>Generates real OpenXML <code>.xlsx</code> workbooks directly inside your browser with bold headers, typed numeric cells, and 1-click multi-table sheet export.</p>
+      </div>
+      <div class="card">
+        <h3>Minimal Permissions &amp; Zero Tracking</h3>
+        <p>Uses <code>activeTab</code> only when you click the icon. Never reads your browsing history or sends table data to any server.</p>
+      </div>
+    </section>
+
+    <section id="converter" class="tool-box">
+      <h2 style="margin:0 0 6px;">Free Online HTML Table &rarr; CSV / Markdown / JSON Converter</h2>
+      <p style="margin:0;color:var(--muted);font-size:14px;">Paste any <code>&lt;table&gt;</code> HTML snippet below to test TableSnap's span-expansion and number-cleaning engine directly in your browser (100% client-side).</p>
+      <div class="tool-grid">
+        <div>
+          <label style="display:block;font-size:12px;color:var(--accent);font-weight:700;margin-bottom:6px;">INPUT HTML TABLE</label>
+          <textarea id="html-in">&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Company&lt;/th&gt;&lt;th&gt;ARR&lt;/th&gt;&lt;th&gt;Growth&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Acme Cloud&lt;/td&gt;&lt;td&gt;$12,450,000&lt;/td&gt;&lt;td&gt;42.5%&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Nordic AI&lt;/td&gt;&lt;td&gt;$8,920,000&lt;/td&gt;&lt;td&gt;61%&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</textarea>
+          <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <label style="font-size:13px;"><input type="checkbox" id="norm-num" checked /> Normalize currency/numbers</label>
+            <button id="conv-csv" class="btn primary" style="padding:8px 14px;font-size:13px;" type="button">Convert to CSV</button>
+            <button id="conv-md" class="btn" style="padding:8px 14px;font-size:13px;" type="button">Markdown</button>
+            <button id="conv-json" class="btn" style="padding:8px 14px;font-size:13px;" type="button">JSON</button>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <label style="font-size:12px;color:var(--sky);font-weight:700;">CLEAN OUTPUT</label>
+            <button id="copy-out" class="btn" style="padding:4px 10px;font-size:12px;" type="button">Copy Output</button>
+          </div>
+          <textarea id="out-text" readonly></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2 style="text-align:center;margin-bottom:8px;">Simple One-Time Pricing</h2>
+      <p style="text-align:center;color:var(--muted);margin-top:0;">Use free forever for quick CSV/Sheets/Markdown exports. Pay once for unlimited Excel workbooks.</p>
+      <div class="pricing">
+        <div class="price-card">
+          <div style="font-weight:700;color:var(--muted);">FREE</div>
+          <div class="price">$0 <span>forever</span></div>
+          <ul class="feats">
+            <li>Auto-detect HTML &amp; ARIA tables</li>
+            <li>Copy for Google Sheets / Excel (TSV)</li>
+            <li>Download UTF-8 CSV &amp; Copy Markdown</li>
+            <li>Column picker, span expansion &amp; number cleaning</li>
+            <li>Up to 50 rows per export</li>
+          </ul>
+          <a class="btn" href="https://github.com/swarajt2/tablesnap/releases/latest" style="margin-top:auto;">Download Free</a>
+        </div>
+
+        <div class="price-card featured">
+          <div style="font-weight:700;color:var(--accent);">PRO LIFETIME</div>
+          <div class="price">$19 <span>one-time</span></div>
+          <ul class="feats">
+            <li>Unlimited rows per table</li>
+            <li>Native Excel (.xlsx) download with bold headers &amp; typed numbers</li>
+            <li>Batch export ALL tables on a page into one multi-sheet .xlsx</li>
+            <li>Structured JSON array export</li>
+            <li>All v1.x updates included · 14-day refund guarantee</li>
+          </ul>
+          <a class="btn primary" href="https://github.com/swarajt2/tablesnap/releases/latest" style="margin-top:auto;">Install Extension &amp; Upgrade ($19)</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>&copy; 2026 TableSnap · 100% Local-First Web Table Exporter</div>
+      <div><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Refunds</a> · <a href="https://github.com/swarajt2/tablesnap">GitHub</a> · <a href="https://swarajt2.github.io/promptdock/">Also by us: PromptDock</a></div>
+    </footer>
+  </div>
+
+  <script>
+    function parseHtmlTable(html, norm) {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const tbl = doc.querySelector('table');
+      if (!tbl) return [];
+      const rows = [];
+      for (const tr of tbl.querySelectorAll('tr')) {
+        const cells = Array.from(tr.children).filter(c => c.tagName === 'TD' || c.tagName === 'TH');
+        if (!cells.length) continue;
+        rows.push(cells.map(c => {
+          let s = (c.textContent || '').replace(/\s+/g, ' ').trim();
+          if (norm) {
+            const m = s.match(/^([+-])?\s*[$€£₹¥]?\s*(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?\s*(%)?$/);
+            if (m) {
+              const num = Number((m[1]||'') + m[2].replace(/,/g,'') + (m[3] ? '.'+m[3] : ''));
+              if (Number.isFinite(num)) s = m[4] ? String(num/100) : String(num);
+            }
+          }
+          return s;
+        }));
+      }
+      return rows;
+    }
+    function run(fmt) {
+      const rows = parseHtmlTable(document.getElementById('html-in').value, document.getElementById('norm-num').checked);
+      if (!rows.length) { document.getElementById('out-text').value = 'No <table> found in input HTML.'; return; }
+      let out = '';
+      if (fmt === 'csv') {
+        out = rows.map(r => r.map(v => /[",\n]/.test(v) ? `"${v.replace(/"/g,'""')}"` : v).join(',')).join('\n');
+      } else if (fmt === 'md') {
+        out = '| ' + rows[0].join(' | ') + ' |\n| ' + rows[0].map(()=>'---').join(' | ') + ' |\n' + rows.slice(1).map(r => '| ' + r.join(' | ') + ' |').join('\n');
+      } else {
+        const hdr = rows[0];
+        out = JSON.stringify(rows.slice(1).map(r => Object.fromEntries(hdr.map((h, i) => [h || `col_${i+1}`, r[i] ?? '']))), null, 2);
+      }
+      document.getElementById('out-text').value = out;
+    }
+    document.getElementById('conv-csv').onclick = () => run('csv');
+    document.getElementById('conv-md').onclick = () => run('md');
+    document.getElementById('conv-json').onclick = () => run('json');
+    document.getElementById('copy-out').onclick = async (e) => {
+      try { await navigator.clipboard.writeText(document.getElementById('out-text').value); } catch {}
+      e.target.textContent = 'Copied!';
+      setTimeout(() => { e.target.textContent = 'Copy Output'; }, 1300);
+    };
+    run('csv');
+  </script>
+</body>
+</html>

@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#050c0a" />
   <title>TableSnap — Export Any Web Table to Excel (.xlsx), CSV, Sheets &amp; Markdown</title>
   <meta name="description" content="1-click browser extension to extract HTML and ARIA tables into native Excel (.xlsx), CSV, Google Sheets TSV, Markdown, or JSON. Handles colspan/rowspan and cleans currency locally." />
   <link rel="canonical" href="https://swarajt2.github.io/tablesnap/" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="TableSnap — 1-Click Web Table to Excel, CSV, Sheets & Markdown" />
+  <meta property="og:title" content="TableSnap — 1-Click Web Table to Excel, CSV, Sheets &amp; Markdown" />
   <meta property="og:description" content="Detect any HTML or ARIA table, expand colspan/rowspan, clean numbers, and export to native multi-sheet Excel (.xlsx), CSV, Sheets, Markdown, or JSON. 100% local-first." />
   <meta property="og:image" content="https://swarajt2.github.io/tablesnap/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -27,156 +28,236 @@
     ]
   }
   </script>
-  <style>
-    :root { --bg:#090e18; --surface:#111929; --surface2:#182236; --border:#24334f; --text:#eef3fb; --muted:#93a4c3; --accent:#34d399; --sky:#38bdf8; --grad:linear-gradient(135deg,#059669,#0284c7); }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.6; }
-    .container { max-width:1020px; margin:0 auto; padding:24px 20px; }
-    nav { display:flex; justify-content:space-between; align-items:center; padding:8px 0 30px; flex-wrap:wrap; gap:12px; }
-    .logo { font-weight:800; font-size:20px; display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; }
-    .logo-mark { background:var(--grad); padding:4px 9px; border-radius:9px; font-size:15px; }
-    nav a { color:var(--muted); text-decoration:none; margin-left:18px; font-size:14px; font-weight:500; }
-    nav a:hover { color:#fff; }
-    .hero { text-align:center; padding:18px 0 36px; }
-    .pill { display:inline-block; background:rgba(52,211,153,.12); border:1px solid rgba(52,211,153,.35); color:var(--accent); padding:5px 14px; border-radius:999px; font-size:13px; font-weight:600; margin-bottom:16px; }
-    h1 { font-size:clamp(30px,5vw,48px); line-height:1.12; margin:0 0 16px; letter-spacing:-0.025em; }
-    .sub { max-width:660px; margin:0 auto 26px; color:var(--muted); font-size:17px; }
-    .cta-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 22px; border-radius:10px; font-weight:700; text-decoration:none; font-size:15px; border:1px solid var(--border); color:#fff; background:var(--surface); cursor:pointer; }
-    .btn.primary { background:var(--grad); border-color:rgba(255,255,255,.2); box-shadow:0 8px 26px rgba(5,150,105,.35); }
-    .hero-shot { margin:34px auto 0; border-radius:16px; overflow:hidden; border:1px solid var(--border); box-shadow:0 24px 64px rgba(0,0,0,.55); }
-    .hero-shot img { width:100%; display:block; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin:44px 0; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; }
-    .card h3 { margin:0 0 8px; font-size:17px; }
-    .card p { margin:0; color:var(--muted); font-size:14px; }
-    .tool-box { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:24px; margin:48px 0; }
-    .tool-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin-top:16px; }
-    textarea { width:100%; min-height:175px; padding:12px; border-radius:10px; border:1px solid var(--border); background:#080d16; color:#dbeafe; font-family:ui-monospace,monospace; font-size:12px; resize:vertical; }
-    .pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin:24px 0 48px; }
-    .price-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:26px; display:flex; flex-direction:column; gap:14px; }
-    .price-card.featured { border-color:var(--accent); box-shadow:0 0 0 1px rgba(52,211,153,.35); }
-    .price { font-size:36px; font-weight:800; }
-    .price span { font-size:14px; font-weight:500; color:var(--muted); }
-    ul.feats { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:9px; font-size:14px; color:var(--muted); }
-    ul.feats li::before { content:"✓ "; color:var(--accent); font-weight:700; }
-    footer { border-top:1px solid var(--border); padding:24px 0; color:var(--muted); font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-    footer a { color:var(--muted); }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>:root{--bg:#050c0a;--s1:#08120f;--s2:#0c1a16;--s3:#10231d;--line:rgba(148,200,180,.13);--line2:rgba(148,200,180,.24);--text:#ecf6f2;--muted:#8fa9a0;--em:#10b981;--cy:#06b6d4;--grad:linear-gradient(135deg,#10b981,#06b6d4);--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;background:var(--bg);
+background-image:radial-gradient(60% 40% at 15% -5%,rgba(16,185,129,.16),transparent 70%),radial-gradient(50% 35% at 90% 0%,rgba(6,182,212,.13),transparent 70%),linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+background-size:auto,auto,56px 28px,112px 28px;background-attachment:fixed;background-position:0 0,0 0,0 0,0 0}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,transparent 0,var(--bg) 85%);opacity:.9;z-index:-1}
+a{color:var(--em);transition:color .2s}a:hover{color:#5eead4}
+code{font-family:var(--mono);font-size:.88em;background:rgba(16,185,129,.1);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:#a7f3d0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,12,10,.72);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;height:62px;gap:12px}
+.logo{font-weight:700;font-size:17px;display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;letter-spacing:-.01em}
+.logo:hover{color:#fff}
+.logo-mark{width:28px;height:28px;display:grid;place-items:center;background:var(--grad);color:#02110c;border-radius:8px;font-size:16px;font-weight:800}
+.links{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;padding:6px 11px;border-radius:8px;transition:all .2s}
+.links a:hover{color:#fff;background:rgba(255,255,255,.05)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:10px;font:600 14.5px/1.2 inherit;font-family:inherit;text-decoration:none;border:1px solid var(--line2);color:#fff;background:rgba(255,255,255,.03);cursor:pointer;transition:all .2s}
+.btn:hover{color:#fff;border-color:rgba(16,185,129,.55);background:rgba(16,185,129,.08);transform:translateY(-1px)}
+.btn.primary{background:var(--grad);color:#02110c;border-color:transparent;box-shadow:0 8px 30px -6px rgba(16,185,129,.55)}
+.btn.primary:hover{color:#02110c;filter:brightness(1.1);box-shadow:0 12px 36px -6px rgba(6,182,212,.6)}
+.btn:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+footer{border-top:1px solid var(--line);margin-top:80px;padding:30px 0 40px;color:var(--muted);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}
+@media(max-width:640px){.links a.hide-m{display:none}.wrap{padding:0 18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+section{scroll-margin-top:80px}
+.hero{text-align:center;padding:84px 0 24px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.3);color:#6ee7b7;padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:600;margin-bottom:26px;font-family:var(--mono)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--em);box-shadow:0 0 10px var(--em)}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.04;margin:0 auto 22px;letter-spacing:-.035em;font-weight:800;max-width:900px}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:680px;margin:0 auto 34px;color:var(--muted);font-size:18px}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.frame{margin:64px auto 0;max-width:980px;border-radius:16px;padding:1px;background:linear-gradient(160deg,rgba(16,185,129,.7),rgba(148,200,180,.1) 40%,rgba(6,182,212,.6));box-shadow:0 40px 100px -20px rgba(16,185,129,.28),0 0 0 1px rgba(0,0,0,.4)}
+.frame-in{background:var(--s1);border-radius:15px;overflow:hidden}
+.frame-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--s2)}
+.frame-bar span{width:10px;height:10px;border-radius:50%;background:#1d3a31}
+.frame-bar b{margin-left:10px;font:500 12px var(--mono);color:var(--muted);background:rgba(0,0,0,.3);border:1px solid var(--line);padding:3px 12px;border-radius:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.frame img{width:100%;display:block;height:auto}
+.sec{padding:110px 0 0}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cy);margin:0 0 12px}
+h2.t{font-size:clamp(28px,4vw,42px);letter-spacing:-.03em;line-height:1.1;margin:0 0 14px;font-weight:700}
+.lead{color:var(--muted);font-size:17px;max-width:620px;margin:0}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:44px}
+.card{position:relative;background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--line);border-radius:18px;padding:28px;overflow:hidden;transition:border-color .25s,transform .25s}
+.card:hover{border-color:rgba(16,185,129,.45);transform:translateY(-2px)}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(400px 160px at 100% 0,rgba(6,182,212,.1),transparent 70%);pointer-events:none}
+.c3{grid-column:span 3}.c2{grid-column:span 2}.c4{grid-column:span 4}
+.card .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:#6ee7b7;font:700 15px var(--mono);margin-bottom:18px}
+.card h3{margin:0 0 8px;font-size:18px;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.mini{margin-top:20px;border:1px solid var(--line);border-radius:10px;overflow:hidden;font:12px var(--mono);background:rgba(0,0,0,.28);position:relative;z-index:1}
+.mini div{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--line)}
+.mini div:last-child{border:0}
+.mini span{padding:7px 10px;border-right:1px solid var(--line);color:#b6cfc6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini span:last-child{border:0}
+.mini .h span{color:#6ee7b7;background:rgba(16,185,129,.08);font-weight:700}
+.mini .sp{grid-column:span 2;background:rgba(6,182,212,.1);color:#67e8f9}
+.mini .s2{grid-template-columns:2fr 1fr}
+.tool{margin-top:44px;border-radius:20px;padding:1px;background:linear-gradient(160deg,rgba(16,185,129,.6),rgba(148,200,180,.1) 40%,rgba(6,182,212,.5))}
+.tool-in{background:var(--s1);border-radius:19px;overflow:hidden}
+.tool-head{padding:22px 26px;border-bottom:1px solid var(--line);background:var(--s2)}
+.tool-head h2{margin:0 0 6px;font-size:21px;letter-spacing:-.02em}
+.tool-head p{margin:0;color:var(--muted);font-size:14px}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.pane{padding:20px 26px 24px;min-width:0}
+.pane+.pane{border-left:1px solid var(--line)}
+.pane-top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:34px;margin-bottom:10px}
+.lbl{font:700 11.5px var(--mono);letter-spacing:.12em}
+textarea{width:100%;min-height:240px;padding:14px;border-radius:10px;border:1px solid var(--line);background:#030807;color:#c9f3e3;font-family:var(--mono);font-size:12.5px;line-height:1.6;resize:vertical;transition:border-color .2s,box-shadow .2s;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 20px;background-position:0 13px}
+textarea:focus{border-color:var(--em);box-shadow:0 0 0 3px rgba(16,185,129,.15);outline:none}
+.ctrls{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ctrls label{font-size:13px;color:var(--muted);display:flex;gap:7px;align-items:center;margin-right:auto;cursor:pointer}
+.ctrls input{accent-color:var(--em)}
+.sm{padding:8px 14px;font-size:13px;border-radius:8px}
+.status{border-top:1px solid var(--line);padding:9px 26px;font:11.5px var(--mono);color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;background:var(--s2)}
+.status b{color:#6ee7b7;font-weight:500}
+.pricing{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px;max-width:860px;margin-left:auto;margin-right:auto}
+.price-card{background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:16px;position:relative}
+.price-card.featured{border-color:rgba(16,185,129,.6);box-shadow:0 0 0 1px rgba(16,185,129,.2),0 30px 80px -30px rgba(16,185,129,.4)}
+.tier{font:700 12px var(--mono);letter-spacing:.14em;color:var(--muted)}
+.featured .tier{color:#6ee7b7}
+.price{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.price span{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
+ul.feats{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px;font-size:14.5px;color:#b6cfc6}
+ul.feats li{padding-left:24px;position:relative}
+ul.feats li::before{content:"";position:absolute;left:2px;top:.45em;width:10px;height:6px;border-left:2px solid var(--em);border-bottom:2px solid var(--em);transform:rotate(-45deg)}
+.refund{max-width:860px;margin:20px auto 0;text-align:center;color:var(--muted);font-size:13.5px}
+.faq{max-width:780px;margin:40px auto 0;display:flex;flex-direction:column;gap:10px}
+details{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:0 22px;transition:border-color .2s}
+details[open]{border-color:rgba(16,185,129,.4);background:var(--s2)}
+summary{cursor:pointer;padding:18px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--em);font:500 20px var(--mono);line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--muted);font-size:15px}
+@media(max-width:860px){.c3,.c2,.c4{grid-column:span 6}.tool-grid,.pricing{grid-template-columns:1fr}.pane+.pane{border-left:0;border-top:1px solid var(--line)}.hero{padding-top:56px}.sec{padding-top:80px}}
+@media(max-width:480px){.cta-row .btn{width:100%}.pane,.tool-head{padding-left:18px;padding-right:18px}.status{padding-left:18px}.card,.price-card{padding:22px}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <nav>
-      <a class="logo" href="index.html"><span class="logo-mark">⊞</span>TableSnap</a>
-      <div>
-        <a href="#converter">Free Online Converter</a>
-        <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="https://github.com/swarajt2/tablesnap">GitHub</a>
-      </div>
-    </nav>
+<header class="top"><div class="wrap"><nav aria-label="Primary">
+<a class="logo" href="index.html"><span class="logo-mark">⊞</span>TableSnap</a>
+<div class="links">
+<a class="hide-m" href="#converter">Free Online Converter</a>
+<a class="hide-m" href="#features">Features</a>
+<a href="#pricing">Pricing</a>
+<a class="hide-m" href="privacy.html">Privacy</a>
+<a href="https://github.com/swarajt2/tablesnap">GitHub</a>
+</div></nav></div></header>
+<section class="hero"><div class="wrap">
+<div class="pill"><i></i>Chrome · Edge · Brave · Firefox · 100% Local-First</div>
+<h1>Export Any Web Table to Excel, CSV, Sheets &amp; Markdown <em>in 1 Click</em></h1>
+<p class="sub">Stop fixing broken copy-paste columns. TableSnap detects every HTML and ARIA table on any page, expands <code>colspan</code>/<code>rowspan</code>, cleans currency &amp; percentages, and exports clean spreadsheets locally — with zero cloud servers.</p>
+<div class="cta-row">
+<a class="btn primary" href="https://github.com/swarajt2/tablesnap/releases/latest">Download Extension (Free)</a>
+<a class="btn" href="#converter">Try Free Online Table Converter</a>
+<a class="btn" href="#pricing">Pro Lifetime — $19</a>
+</div>
+<div class="frame"><div class="frame-in">
+<div class="frame-bar"><span></span><span></span><span></span><b>TableSnap — export to .xlsx · .csv · Sheets · Markdown</b></div>
+<img src="store-screenshot-1.png" alt="TableSnap browser extension highlighting a webpage table and exporting to Excel, CSV, Google Sheets, and Markdown" />
+</div></div>
+</div></section>
 
-    <section class="hero">
-      <div class="pill">Chrome · Edge · Brave · Firefox · 100% Local-First</div>
-      <h1>Export Any Web Table to Excel, CSV, Sheets &amp; Markdown in 1 Click</h1>
-      <p class="sub">Stop fixing broken copy-paste columns. TableSnap detects every HTML and ARIA table on any page, expands <code>colspan</code>/<code>rowspan</code>, cleans currency &amp; percentages, and exports clean spreadsheets locally — with zero cloud servers.</p>
-      <div class="cta-row">
-        <a class="btn primary" href="https://github.com/swarajt2/tablesnap/releases/latest">Download Extension (Free)</a>
-        <a class="btn" href="#converter">Try Free Online Table Converter</a>
-        <a class="btn" href="#pricing">Pro Lifetime — $19</a>
-      </div>
-      <div class="hero-shot">
-        <img src="store-screenshot-1.png" alt="TableSnap browser extension highlighting a webpage table and exporting to Excel, CSV, Google Sheets, and Markdown" />
-      </div>
-    </section>
+<section id="features" class="sec"><div class="wrap">
+<p class="eyebrow">Features</p>
+<h2 class="t">Built for real-world tables.</h2>
+<p class="lead">From messy dashboards to merged-cell reports — clean spreadsheets in one click.</p>
+<div class="bento">
+<div class="card c4"><div class="ic">&lt;/&gt;</div>
+<h3>Auto-Detects HTML &amp; ARIA Grids</h3>
+<p>Finds standard <code>&lt;table&gt;</code> elements and modern React/dashboard <code>[role="grid"]</code> tables instantly, highlighting the selected table on the page.</p></div>
+<div class="card c2"><div class="ic">0</div>
+<h3>Minimal Permissions &amp; Zero Tracking</h3>
+<p>Uses <code>activeTab</code> only when you click the icon. Never reads your browsing history or sends table data to any server.</p></div>
+<div class="card c3"><div class="ic">⊟</div>
+<h3>Smart Span &amp; Number Cleaning</h3>
+<p>Properly expands merged <code>colspan</code> and <code>rowspan</code> cells, strips empty rows, filters columns, and normalizes <code>$1,240.50</code> / <code>45%</code> into real spreadsheet numbers.</p>
+<div class="mini" aria-hidden="true"><div class="h"><span>Region</span><span>Q1</span><span>Q2</span></div><div><span class="sp">North (colspan=2)</span><span>$1,240.50</span></div><div><span>South</span><span>45%</span><span>12</span></div></div></div>
+<div class="card c3"><div class="ic">xlsx</div>
+<h3>Native Multi-Sheet Excel (.xlsx)</h3>
+<p>Generates real OpenXML <code>.xlsx</code> workbooks directly inside your browser with bold headers, typed numeric cells, and 1-click multi-table sheet export.</p>
+<div class="mini" aria-hidden="true"><div class="h"><span>Sheet1</span><span>Sheet2</span><span>Sheet3</span></div><div><span>Company</span><span>ARR</span><span>Growth</span></div><div><span>Acme Cloud</span><span>12450000</span><span>0.425</span></div></div></div>
+</div></div></section>
 
-    <section id="features" class="grid">
-      <div class="card">
-        <h3>Auto-Detects HTML &amp; ARIA Grids</h3>
-        <p>Finds standard <code>&lt;table&gt;</code> elements and modern React/dashboard <code>[role="grid"]</code> tables instantly, highlighting the selected table on the page.</p>
-      </div>
-      <div class="card">
-        <h3>Smart Span &amp; Number Cleaning</h3>
-        <p>Properly expands merged <code>colspan</code> and <code>rowspan</code> cells, strips empty rows, filters columns, and normalizes <code>$1,240.50</code> / <code>45%</code> into real spreadsheet numbers.</p>
-      </div>
-      <div class="card">
-        <h3>Native Multi-Sheet Excel (.xlsx)</h3>
-        <p>Generates real OpenXML <code>.xlsx</code> workbooks directly inside your browser with bold headers, typed numeric cells, and 1-click multi-table sheet export.</p>
-      </div>
-      <div class="card">
-        <h3>Minimal Permissions &amp; Zero Tracking</h3>
-        <p>Uses <code>activeTab</code> only when you click the icon. Never reads your browsing history or sends table data to any server.</p>
-      </div>
-    </section>
-
-    <section id="converter" class="tool-box">
-      <h2 style="margin:0 0 6px;">Free Online HTML Table &rarr; CSV / Markdown / JSON Converter</h2>
-      <p style="margin:0;color:var(--muted);font-size:14px;">Paste any <code>&lt;table&gt;</code> HTML snippet below to test TableSnap's span-expansion and number-cleaning engine directly in your browser (100% client-side).</p>
-      <div class="tool-grid">
-        <div>
-          <label style="display:block;font-size:12px;color:var(--accent);font-weight:700;margin-bottom:6px;">INPUT HTML TABLE</label>
-          <textarea id="html-in">&lt;table&gt;
+<section id="converter" class="sec"><div class="wrap">
+<div class="tool"><div class="tool-in">
+<div class="tool-head">
+<h2>Free Online HTML Table &rarr; CSV / Markdown / JSON Converter</h2>
+<p>Paste any <code>&lt;table&gt;</code> HTML snippet below to test TableSnap's span-expansion and number-cleaning engine directly in your browser (100% client-side).</p>
+</div>
+<div class="tool-grid">
+<div class="pane">
+<div class="pane-top"><label class="lbl" for="html-in" style="color:#6ee7b7">INPUT HTML TABLE</label></div>
+<textarea id="html-in" spellcheck="false">&lt;table&gt;
   &lt;tr&gt;&lt;th&gt;Company&lt;/th&gt;&lt;th&gt;ARR&lt;/th&gt;&lt;th&gt;Growth&lt;/th&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;Acme Cloud&lt;/td&gt;&lt;td&gt;$12,450,000&lt;/td&gt;&lt;td&gt;42.5%&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;Nordic AI&lt;/td&gt;&lt;td&gt;$8,920,000&lt;/td&gt;&lt;td&gt;61%&lt;/td&gt;&lt;/tr&gt;
 &lt;/table&gt;</textarea>
-          <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-            <label style="font-size:13px;"><input type="checkbox" id="norm-num" checked /> Normalize currency/numbers</label>
-            <button id="conv-csv" class="btn primary" style="padding:8px 14px;font-size:13px;" type="button">Convert to CSV</button>
-            <button id="conv-md" class="btn" style="padding:8px 14px;font-size:13px;" type="button">Markdown</button>
-            <button id="conv-json" class="btn" style="padding:8px 14px;font-size:13px;" type="button">JSON</button>
-          </div>
-        </div>
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <label style="font-size:12px;color:var(--sky);font-weight:700;">CLEAN OUTPUT</label>
-            <button id="copy-out" class="btn" style="padding:4px 10px;font-size:12px;" type="button">Copy Output</button>
-          </div>
-          <textarea id="out-text" readonly></textarea>
-        </div>
-      </div>
-    </section>
+<div class="ctrls">
+<label><input type="checkbox" id="norm-num" checked /> Normalize currency/numbers</label>
+<button id="conv-csv" class="btn primary sm" type="button">Convert to CSV</button>
+<button id="conv-md" class="btn sm" type="button">Markdown</button>
+<button id="conv-json" class="btn sm" type="button">JSON</button>
+</div>
+</div>
+<div class="pane">
+<div class="pane-top"><label class="lbl" for="out-text" style="color:#67e8f9">CLEAN OUTPUT</label>
+<button id="copy-out" class="btn sm" type="button">Copy Output</button></div>
+<textarea id="out-text" readonly spellcheck="false"></textarea>
+</div>
+</div>
+<div class="status"><span><b>●</b> 100% client-side</span><span>No upload</span><span>CSV · Markdown · JSON</span></div>
+</div></div>
+</div></section>
 
-    <section id="pricing">
-      <h2 style="text-align:center;margin-bottom:8px;">Simple One-Time Pricing</h2>
-      <p style="text-align:center;color:var(--muted);margin-top:0;">Use free forever for quick CSV/Sheets/Markdown exports. Pay once for unlimited Excel workbooks.</p>
-      <div class="pricing">
-        <div class="price-card">
-          <div style="font-weight:700;color:var(--muted);">FREE</div>
-          <div class="price">$0 <span>forever</span></div>
-          <ul class="feats">
-            <li>Auto-detect HTML &amp; ARIA tables</li>
-            <li>Copy for Google Sheets / Excel (TSV)</li>
-            <li>Download UTF-8 CSV &amp; Copy Markdown</li>
-            <li>Column picker, span expansion &amp; number cleaning</li>
-            <li>Up to 50 rows per export</li>
-          </ul>
-          <a class="btn" href="https://github.com/swarajt2/tablesnap/releases/latest" style="margin-top:auto;">Download Free</a>
-        </div>
+<section id="pricing" class="sec"><div class="wrap" style="text-align:center">
+<p class="eyebrow">Pricing</p>
+<h2 class="t">Simple One-Time Pricing</h2>
+<p class="lead" style="margin:0 auto">Use free forever for quick CSV/Sheets/Markdown exports. Pay once for unlimited Excel workbooks.</p>
+<div class="pricing" style="text-align:left">
+<div class="price-card">
+<div class="tier">FREE</div>
+<div class="price">$0 <span>forever</span></div>
+<ul class="feats">
+<li>Auto-detect HTML &amp; ARIA tables</li>
+<li>Copy for Google Sheets / Excel (TSV)</li>
+<li>Download UTF-8 CSV &amp; Copy Markdown</li>
+<li>Column picker, span expansion &amp; number cleaning</li>
+<li>Up to 50 rows per export</li>
+</ul>
+<a class="btn" href="https://github.com/swarajt2/tablesnap/releases/latest" style="margin-top:auto">Download Free</a>
+</div>
+<div class="price-card featured">
+<div class="tier">PRO LIFETIME</div>
+<div class="price">$19 <span>one-time</span></div>
+<ul class="feats">
+<li>Unlimited rows per table</li>
+<li>Native Excel (.xlsx) download with bold headers &amp; typed numbers</li>
+<li>Batch export ALL tables on a page into one multi-sheet .xlsx</li>
+<li>Structured JSON array export</li>
+<li>All v1.x updates included · Up to 3 browser activations</li>
+</ul>
+<a class="btn primary" href="https://checkout.dodopayments.com/buy/pdt_0Nu737mUtmIF74c7b7iAu?quantity=1" style="margin-top:auto">Buy Pro Lifetime — $19</a>
+</div>
+</div>
+<p class="refund">Refunds are handled per our <a href="terms.html">Terms &amp; Refund Policy</a>. Payments processed by Dodo Payments, our Merchant of Record.</p>
+</div></section>
 
-        <div class="price-card featured">
-          <div style="font-weight:700;color:var(--accent);">PRO LIFETIME</div>
-          <div class="price">$19 <span>one-time</span></div>
-          <ul class="feats">
-            <li>Unlimited rows per table</li>
-            <li>Native Excel (.xlsx) download with bold headers &amp; typed numbers</li>
-            <li>Batch export ALL tables on a page into one multi-sheet .xlsx</li>
-            <li>Structured JSON array export</li>
-            <li>All v1.x updates included · Up to 3 browser activations</li>
-          </ul>
-          <a class="btn primary" href="https://checkout.dodopayments.com/buy/pdt_0Nu737mUtmIF74c7b7iAu?quantity=1" style="margin-top:auto;">Buy Pro Lifetime — $19</a>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <div>&copy; 2026 TableSnap · 100% Local-First Web Table Exporter</div>
-      <div><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Refunds</a> · <a href="https://github.com/swarajt2/tablesnap">GitHub</a> · <a href="https://swarajt2.github.io/promptdock/">Also by us: PromptDock</a></div>
-    </footer>
-  </div>
-
-  <script>
+<section id="faq" class="sec"><div class="wrap">
+<p class="eyebrow" style="text-align:center">FAQ</p>
+<h2 class="t" style="text-align:center">Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Is my table data uploaded anywhere?</summary><p>No. TableSnap runs entirely inside your browser. Table detection, number normalization, and file generation all execute locally on your device, and the online converter above is 100% client-side.</p></details>
+<details><summary>Which tables does it detect?</summary><p>Standard HTML <code>&lt;table&gt;</code> elements and ARIA <code>[role="grid"]</code> tables, with <code>colspan</code> and <code>rowspan</code> expanded.</p></details>
+<details><summary>What do I get for free?</summary><p>Free Forever includes table detection, Google Sheets/Excel TSV copy, UTF-8 CSV download, Markdown copy, column picker, and up to 50 rows per export.</p></details>
+<details><summary>What does Pro Lifetime add?</summary><p>Unlimited rows, native multi-sheet Excel (.xlsx) export, batch export of all tables on a page, and JSON array export — $19 one-time, including all v1.x updates and up to 3 browser activations.</p></details>
+<details><summary>What is the refund policy?</summary><p>Because Pro license keys are delivered digitally, all sales are final except in cases of duplicate charges, billing errors, or verified technical defects that we cannot resolve within 7 days (or where required by applicable local law through our Merchant of Record, Dodo Payments). See the full <a href="terms.html">Terms &amp; Refund Policy</a>.</p></details>
+<details><summary>What permissions does it need?</summary><p><code>activeTab</code> and <code>scripting</code> when you click the toolbar icon, plus <code>storage</code> for your optional Pro license state. See the <a href="privacy.html">Privacy Policy</a>.</p></details>
+</div></div></section>
+<footer><div class="wrap">
+<div>&copy; 2026 TableSnap · 100% Local-First Web Table Exporter</div>
+<div><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Refunds</a> · <a href="https://github.com/swarajt2/tablesnap">GitHub</a> · <a href="https://swarajt2.github.io/promptdock/">Also by us: PromptDock</a></div>
+</div></footer>
+<script>
     function parseHtmlTable(html, norm) {
       const doc = new DOMParser().parseFromString(html, 'text/html');
       const tbl = doc.querySelector('table');

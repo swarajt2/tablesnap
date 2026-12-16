@@ -3,12 +3,60 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#050c0a" />
   <title>Privacy Policy — TableSnap</title>
-  <style>body{margin:0;background:#090e18;color:#eef3fb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}.c{max-width:760px;margin:0 auto;padding:36px 20px}a{color:#34d399}h1,h2{line-height:1.25}p,li{color:#93a4c3}</style>
+  <meta name="robots" content="index,follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>:root{--bg:#050c0a;--s1:#08120f;--s2:#0c1a16;--s3:#10231d;--line:rgba(148,200,180,.13);--line2:rgba(148,200,180,.24);--text:#ecf6f2;--muted:#8fa9a0;--em:#10b981;--cy:#06b6d4;--grad:linear-gradient(135deg,#10b981,#06b6d4);--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;background:var(--bg);
+background-image:radial-gradient(60% 40% at 15% -5%,rgba(16,185,129,.16),transparent 70%),radial-gradient(50% 35% at 90% 0%,rgba(6,182,212,.13),transparent 70%),linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+background-size:auto,auto,56px 28px,112px 28px;background-attachment:fixed;background-position:0 0,0 0,0 0,0 0}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,transparent 0,var(--bg) 85%);opacity:.9;z-index:-1}
+a{color:var(--em);transition:color .2s}a:hover{color:#5eead4}
+code{font-family:var(--mono);font-size:.88em;background:rgba(16,185,129,.1);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:#a7f3d0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,12,10,.72);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;height:62px;gap:12px}
+.logo{font-weight:700;font-size:17px;display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;letter-spacing:-.01em}
+.logo:hover{color:#fff}
+.logo-mark{width:28px;height:28px;display:grid;place-items:center;background:var(--grad);color:#02110c;border-radius:8px;font-size:16px;font-weight:800}
+.links{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;padding:6px 11px;border-radius:8px;transition:all .2s}
+.links a:hover{color:#fff;background:rgba(255,255,255,.05)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:10px;font:600 14.5px/1.2 inherit;font-family:inherit;text-decoration:none;border:1px solid var(--line2);color:#fff;background:rgba(255,255,255,.03);cursor:pointer;transition:all .2s}
+.btn:hover{color:#fff;border-color:rgba(16,185,129,.55);background:rgba(16,185,129,.08);transform:translateY(-1px)}
+.btn.primary{background:var(--grad);color:#02110c;border-color:transparent;box-shadow:0 8px 30px -6px rgba(16,185,129,.55)}
+.btn.primary:hover{color:#02110c;filter:brightness(1.1);box-shadow:0 12px 36px -6px rgba(6,182,212,.6)}
+.btn:focus-visible,a:focus-visible,textarea:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+footer{border-top:1px solid var(--line);margin-top:80px;padding:30px 0 40px;color:var(--muted);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}
+@media(max-width:640px){.links a.hide-m{display:none}.wrap{padding:0 18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.doc{max-width:780px;margin:0 auto;padding:64px 24px 0}
+.back{display:inline-flex;gap:6px;color:var(--muted);text-decoration:none;font-size:14px;margin-bottom:28px;transition:color .2s}.back:hover{color:#fff}
+.doc-card{background:linear-gradient(180deg,rgba(12,26,22,.85),rgba(8,18,15,.85));border:1px solid var(--line);border-radius:20px;padding:44px 48px}
+.doc h1{font-size:clamp(30px,5vw,42px);letter-spacing:-.03em;line-height:1.1;margin:0 0 16px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.doc h2{font-size:19px;margin:36px 0 10px;letter-spacing:-.01em;color:#fff;padding-top:24px;border-top:1px solid var(--line)}
+.doc p,.doc li{color:#a9c1b8;font-size:16px;line-height:1.75}
+.doc p{margin:0 0 14px}.doc strong{color:#e4f3ed}
+.doc ul{padding-left:22px;margin:0 0 14px}.doc li{margin-bottom:8px}.doc li::marker{color:var(--em)}
+@media(max-width:640px){.doc{padding-top:36px}.doc-card{padding:28px 22px}}
+</style>
 </head>
 <body>
-  <div class="c">
-    <p><a href="index.html">&larr; Back to TableSnap</a></p>
+<header class="top"><div class="wrap"><nav aria-label="Primary">
+<a class="logo" href="index.html"><span class="logo-mark">⊞</span>TableSnap</a>
+<div class="links">
+<a class="hide-m" href="index.html#converter">Free Online Converter</a>
+<a class="hide-m" href="index.html#features">Features</a>
+<a href="index.html#pricing">Pricing</a>
+<a class="hide-m" href="privacy.html">Privacy</a>
+<a href="https://github.com/swarajt2/tablesnap">GitHub</a>
+</div></nav></div></header>
+<main class="doc"><a class="back" href="index.html">&larr; Back to TableSnap</a><div class="doc-card">
     <h1>Privacy Policy</h1>
     <p><strong>Effective Date:</strong> December 15, 2026</p>
     <h2>1. 100% Local-First Processing</h2>
@@ -24,6 +72,10 @@
     <p>TableSnap contains zero third-party analytics, advertising SDKs, telemetry, or tracking pixels.</p>
     <h2>5. Contact</h2>
     <p>Questions? Open an issue at <a href="https://github.com/swarajt2/tablesnap/issues">github.com/swarajt2/tablesnap/issues</a>.</p>
-  </div>
+</div></main>
+<footer><div class="wrap">
+<div>&copy; 2026 TableSnap · 100% Local-First Web Table Exporter</div>
+<div><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms &amp; Refunds</a> · <a href="https://github.com/swarajt2/tablesnap">GitHub</a> · <a href="https://swarajt2.github.io/promptdock/">Also by us: PromptDock</a></div>
+</div></footer>
 </body>
 </html>

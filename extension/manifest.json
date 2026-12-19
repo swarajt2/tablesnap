@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "TableSnap — Web Table to Excel & CSV",
   "short_name": "TableSnap",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Extract any HTML or ARIA web table and export to Excel (.xlsx), CSV, Google Sheets TSV, Markdown, or JSON locally.",
   "permissions": ["activeTab", "scripting", "storage"],
   "host_permissions": ["https://live.dodopayments.com/*"],

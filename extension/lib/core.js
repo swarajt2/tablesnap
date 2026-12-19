@@ -6,7 +6,7 @@
   const FREE_ROW_LIMIT = 50;
   const DODO_PRODUCT_ID = "pdt_0Nu737mUtmIF74c7b7iAu";
   const DODO_API_BASE = "https://live.dodopayments.com";
-  const PRO_CHECKOUT_URL = `https://checkout.dodopayments.com/buy/${DODO_PRODUCT_ID}?quantity=1`;
+  const PRO_CHECKOUT_URL = "https://swarajt2.github.io/tablesnap/#pricing";
 
   // Dedicated ECDSA P-256 public key for TableSnap offline fallback licenses (generated locally)
   const LICENSE_PUB_JWK = {
